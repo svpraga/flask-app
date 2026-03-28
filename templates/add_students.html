@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Student</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f4f6f9; }
+    .navbar {
+      background: #2c3e50; color: white; padding: 15px 30px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .navbar h1 { font-size: 20px; }
+    .navbar a { color: white; text-decoration: none; margin-left: 20px; }
+    .container { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    .card {
+      background: white; padding: 30px; border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .card h2 { margin-bottom: 20px; color: #2c3e50; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; margin-bottom: 6px;
+      font-weight: bold; font-size: 14px; color: #555;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%; padding: 10px; border: 1px solid #ddd;
+      border-radius: 6px; font-size: 14px;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none; border-color: #3498db;
+    }
+    .btn {
+      width: 100%; padding: 12px; background: #2c3e50;
+      color: white; border: none; border-radius: 6px;
+      font-size: 16px; cursor: pointer;
+    }
+    .btn:hover { background: #3498db; }
+    .error {
+      background: #fadbd8; color: #922b21; padding: 12px;
+      border-radius: 6px; margin-bottom: 18px; font-size: 14px;
+    }
+    .back { display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <h1>Student Management System</h1>
+  <div>
+    <a href="/">Home</a>
+    <a href="/add">Add Student</a>
+    <a href="/search">Search</a>
+  </div>
+</nav>
+
+<div class="container">
+  <a href="/" class="back">← Back to Home</a>
+  <div class="card">
+    <h2>Add New Student</h2>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/add">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter full name" required>
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" name="age" placeholder="Enter age" min="15" max="60" required>
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <select name="department" required>
+          <option value="">Select Department</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Civil">Civil</option>
+          <option value="Business">Business</option>
+          <option value="Mathematics">Mathematics</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+      </div>
+      <div class="form-group">
+        <label>Grade</label>
+        <select name="grade" required>
+          <option value="">Select Grade</option>
+          <option value="A">A — Excellent</option>
+          <option value="B">B — Good</option>
+          <option value="C">C — Average</option>
+          <option value="F">F — Fail</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Add Student</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

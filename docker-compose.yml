@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+
+  flask-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: svpraga/flask-devops-app:latest
+    container_name: flask-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=0
+      - APP_VERSION=1.0.0
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - app-network
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis-cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-network
+
+volumes:
+  redis-data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge
+```
+
+Save:
+```
+Ctrl + O → Enter → Ctrl + X
+```
+
+---
+
+## Step 4 — Open port 5000 in AWS Security Group
+```
+AWS Console
+→ EC2
+→ Your Instance
+→ Security Groups
+→ Inbound Rules
+→ Add Rule
+    Type: Custom TCP
+    Port: 5000
+    Source: 0.0.0.0/0
+→ Save Rules

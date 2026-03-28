@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Students</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f4f6f9; }
+    .navbar {
+      background: #2c3e50; color: white; padding: 15px 30px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .navbar h1 { font-size: 20px; }
+    .navbar a { color: white; text-decoration: none; margin-left: 20px; }
+    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .search-box { display: flex; gap: 10px; margin-bottom: 30px; }
+    .search-box input {
+      flex: 1; padding: 12px; border: 1px solid #ddd;
+      border-radius: 6px; font-size: 16px;
+    }
+    .search-box button {
+      padding: 12px 24px; background: #2c3e50; color: white;
+      border: none; border-radius: 6px; font-size: 16px; cursor: pointer;
+    }
+    .search-box button:hover { background: #3498db; }
+    table { width: 100%; border-collapse: collapse; background: white;
+            border-radius: 8px; overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    th { background: #2c3e50; color: white; padding: 14px; text-align: left; }
+    td { padding: 12px 14px; border-bottom: 1px solid #eee; }
+    .empty { text-align: center; padding: 60px; color: #aaa; }
+    .result-count { margin-bottom: 15px; color: #555; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <h1>Student Management System</h1>
+  <div>
+    <a href="/">Home</a>
+    <a href="/add">Add Student</a>
+    <a href="/search">Search</a>
+  </div>
+</nav>
+
+<div class="container">
+  <form method="GET" action="/search">
+    <div class="search-box">
+      <input type="text" name="q" value="{{ query }}"
+             placeholder="Search by name, department or email..." autofocus>
+      <button type="submit">Search</button>
+    </div>
+  </form>
+
+  {% if query %}
+    <p class="result-count">
+      Found <strong>{{ results|length }}</strong>
+      result(s) for "<strong>{{ query }}</strong>"
+    </p>
+    {% if results %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Age</th>
+          <th>Department</th><th>Email</th><th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in results %}
+        <tr>
+          <td>{{ student.id }}</td>
+          <td>{{ student.name }}</td>
+          <td>{{ student.age }}</td>
+          <td>{{ student.department }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.grade }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No students found for "{{ query }}"</div>
+    {% endif %}
+  {% endif %}
+</div>
+</body>
+</html>
