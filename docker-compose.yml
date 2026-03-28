@@ -51,24 +51,4 @@ volumes:
 networks:
   app-network:
     driver: bridge
-```
-
-Save:
-```
-Ctrl + O → Enter → Ctrl + X
-```
-
----
-
-## Step 4 — Open port 5000 in AWS Security Group
-```
-AWS Console
-→ EC2
-→ Your Instance
-→ Security Groups
-→ Inbound Rules
-→ Add Rule
-    Type: Custom TCP
-    Port: 5000
-    Source: 0.0.0.0/0
 → Save Rules
